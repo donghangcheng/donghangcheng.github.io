@@ -1,0 +1,67 @@
+{
+  "name": "Hangcheng Dong",
+  "position": "Incoming Ph.D. Student",
+  "affiliation": "Shanghai Jiao Tong University",
+  "advisor": {
+    "name": "Prof. Zhuoran Song",
+    "url": "https://songzhuoran.github.io/"
+  },
+  "email": "donghangcheng@sjtu.edu.cn",
+  "github": "https://github.com/donghangcheng",
+  "url": "https://donghangcheng.github.io",
+  "updated": "2026-12-03",
+  "photo": null,
+  "scholar": null,
+  "education": [],
+  "awards": [],
+  "activities": [],
+  "interests": [],
+  "projects": [],
+  "publications": [
+    {
+      "title": "FlexSpGEMM: Adaptive Tiling and Hybrid Execution for SpGEMM on Modern GPUs",
+      "authors": [
+        "Ruiyang Chen",
+        "Hangcheng Dong",
+        "Zhuoran Song",
+        "Rui Ma",
+        "Yuliang Chen",
+        "Shuyun Gui",
+        "Bangqi Fu",
+        "Xiaoyao Liang",
+        "Haibing Guan"
+      ],
+      "venue": "ACM SIGPLAN Symposium on Principles and Practice of Parallel Programming (PPoPP)",
+      "year": 2027,
+      "status": "Accepted",
+      "source": "https://songzhuoran.github.io/",
+      "source_label": "Public acceptance announcement",
+      "doi": null,
+      "pdf": null,
+      "verified": "2026-12-03"
+    },
+    {
+      "title": "PQuant: Point Cloud Neural Network Acceleration via a Versatile Quantization Framework",
+      "authors": [
+        "Zhuoran Song",
+        "Hangcheng Dong",
+        "Xueyuan Liu",
+        "Zhihui Fu",
+        "Jun Wang",
+        "Zhaoxiang Wang",
+        "Jian Weng",
+        "Xiaoyao Liang",
+        "Haibing Guan"
+      ],
+      "venue": "ACM Transactions on Architecture and Code Optimization (TACO)",
+      "year": 2026,
+      "status": "Published online",
+      "published_online": "2026-11-14",
+      "doi": "10.1145/3860528",
+      "source": "https://api.crossref.org/works/10.1145/3860528",
+      "source_label": "Crossref publication record",
+      "pdf": null,
+      "verified": "2026-12-03"
+    }
+  ]
+}
