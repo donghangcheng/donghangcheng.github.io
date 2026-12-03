@@ -7,8 +7,8 @@ JavaScript, fonts, analytics, or build dependencies are needed to view the site.
 ## Homepage sections
 
 - Homepage: `/`
-- Publications: `/#publications`
 - News: `/#news`
+- Publications: `/#publications`
 - Academic Activities: `/#academic-activities`
 - Research Interests: `/#research-interests`
 
@@ -33,9 +33,10 @@ Activities, education, and Google Scholar remain empty until confirmed. Interest
 focus on GPU computing, sparse linear algebra, architecture, and efficient AI.
 Projects have been removed. RPPS-TDC is not used to infer research interests.
 
-News uses confirmed publication dates for PQuant and RPPS-TDC. FlexSpGEMM's
-acceptance date is unconfirmed, so its news item is labeled with the venue year
-(PPoPP 2027) rather than an invented announcement date.
+News appears before Publications and lists only PQuant and FlexSpGEMM, newest
+first. PQuant uses its verified online publication date, 2026-11-14. Hangcheng Dong
+confirmed FlexSpGEMM's acceptance date as 2026-10-28. Each news sentence begins
+with 🎉; there are no Details links. RPPS-TDC remains in Publications only.
 
 ## Publication policy
 

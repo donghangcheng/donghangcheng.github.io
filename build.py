@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 DATA = json.loads((ROOT / 'site.json').read_text())
-SECTIONS = [('publications', 'Publications'), ('news', 'News'),
+SECTIONS = [('news', 'News'), ('publications', 'Publications'),
             ('academic-activities', 'Academic Activities'),
             ('research-interests', 'Research Interests')]
 LEGACY_ROUTES = {'publications': 'publications', 'awards': 'news',
@@ -66,19 +66,19 @@ def body(path):
     for item in DATA['news']:
         date = (f'<time datetime="{e(item["date"])}">{e(item["label"])}</time>'
                 if item.get('date') else f'<span>{e(item["label"])}</span>')
-        news.append(f'<li><div class="news-date">{date}</div><p><span aria-hidden="true">📄</span> {e(item["text"])} <a href="#{e(item["publication"])}">Details</a></p></li>')
+        news.append(f'<li><div class="news-date">{date}</div><p>{e(item["text"])}</p></li>')
     news_list = '<ul class="news-list">' + ''.join(news) + '</ul>'
     return f'''<h1>About Me</h1>
         <div class="introduction"><p>I am an incoming Ph.D. student at
         <a href="https://www.sjtu.edu.cn/">Shanghai Jiao Tong University</a> (SJTU),
         advised by <a href="{e(DATA['advisor']['url'])}">{e(DATA['advisor']['name'])}</a>.</p>
         <p>You can reach me at <a href="mailto:{e(DATA['email'])}">{e(DATA['email'])}</a>.</p></div>
+        <section aria-labelledby="news">{section_heading('news', 'News')}{news_list}</section>
         <section aria-labelledby="publications">
           {section_heading('publications', 'Publications')}
           <p class="author-legend"><sup>=</sup> Equal contribution. <sup>*</sup> Corresponding author.</p>
           {''.join(publications)}
         </section>
-        <section aria-labelledby="news">{section_heading('news', 'News')}{news_list}</section>
         <section aria-labelledby="academic-activities">{section_heading('academic-activities', 'Academic Activities')}{empty_entries(DATA['activities'])}</section>
         <section aria-labelledby="research-interests">
           {section_heading('research-interests', 'Research Interests')}{interests}
