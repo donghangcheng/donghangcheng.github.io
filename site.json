@@ -10,10 +10,9 @@
   "github": "https://github.com/donghangcheng",
   "url": "https://donghangcheng.github.io",
   "updated": "2026-12-03",
-  "photo": null,
+  "photo": "/assets/hangcheng-dong-portrait.jpg",
   "scholar": null,
   "education": [],
-  "awards": [],
   "activities": [],
   "interests": [
     {
@@ -27,18 +26,6 @@
     {
       "title": "Computer Architecture & Efficient AI Systems",
       "description": "Hardware–software co-design, quantization, and acceleration of neural network workloads."
-    }
-  ],
-  "projects": [
-    {
-      "title": "FlexSpGEMM",
-      "description": "Adaptive tiling and hybrid execution for sparse general matrix–matrix multiplication on modern GPUs.",
-      "publication": "flexspgemm"
-    },
-    {
-      "title": "PQuant",
-      "description": "Point cloud neural network acceleration through a versatile quantization framework.",
-      "publication": "pquant"
     }
   ],
   "publications": [
@@ -125,6 +112,26 @@
       "verified": "2026-12-03",
       "ccf": "CCF-A",
       "ccf_source": "https://www.ccf.org.cn/Academic_Evaluation/TCSE_SS_PDL/"
+    }
+  ],
+  "news": [
+    {
+      "label": "PPoPP 2027",
+      "date": null,
+      "publication": "flexspgemm",
+      "text": "Our paper “FlexSpGEMM” has been accepted to PPoPP 2027."
+    },
+    {
+      "label": "Nov. 14, 2026",
+      "date": "2026-11-14",
+      "publication": "pquant",
+      "text": "Our paper “PQuant” has been published online in ACM TACO."
+    },
+    {
+      "label": "Nov. 2024",
+      "date": "2024-11",
+      "publication": "rpps-tdc",
+      "text": "Our paper “RPPS-TDC” has been published in IEEE Transactions on Services Computing."
     }
   ]
 }

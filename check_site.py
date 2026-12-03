@@ -40,6 +40,7 @@ class Page(HTMLParser):
 
 def check():
     data = json.loads((ROOT / 'site.json').read_text())
+    legacy = {'publications': 'publications', 'awards': 'news', 'academic-activities': 'academic-activities', 'selected-projects': 'research-interests'}
     pages = {}
     for path in ROOT.rglob('*.html'):
         if '.git' in path.parts or 'artifacts' in path.parts:
@@ -57,7 +58,7 @@ def check():
             ERRORS.append(f'{path}: incorrect canonical URL')
         if route == '/' and page.current != ['/']:
             ERRORS.append(f'{path}: incorrect active navigation')
-        if route not in ('/', '/404.html') and page.redirect != '0;url=/#' + route.strip('/'):
+        if route not in ('/', '/404.html') and page.redirect != '0;url=/#' + legacy[route.strip('/')]:
             ERRORS.append(f'{path}: incorrect legacy redirect')
         if 'Teaching' in path.read_text():
             ERRORS.append(f'{path}: unwanted Teaching content')
@@ -85,9 +86,11 @@ def check():
         if p['status'] not in ('Accepted', 'Published online', 'Published'):
             ERRORS.append('Unrecognized publication status')
     home = (ROOT / 'index.html').read_text()
-    for section in ['publications', 'awards', 'academic-activities', 'selected-projects']:
+    for section in ['publications', 'news', 'academic-activities', 'research-interests']:
         if f'id="{section}"' not in home:
             ERRORS.append('Missing homepage section: ' + section)
+    if 'Awards' in home or 'Projects' in home:
+        ERRORS.append('Removed Awards or Projects content is present')
     if 'Published and publicly announced accepted' in home:
         ERRORS.append('Removed publication subtitle is present')
     if home.count('class="venue-rank"') != len(data['publications']):

@@ -8,9 +8,9 @@ JavaScript, fonts, analytics, or build dependencies are needed to view the site.
 
 - Homepage: `/`
 - Publications: `/#publications`
-- Awards: `/#awards`
+- News: `/#news`
 - Academic Activities: `/#academic-activities`
-- Interests & Projects: `/#selected-projects`
+- Research Interests: `/#research-interests`
 
 The former subpage URLs redirect to the corresponding sections of the homepage.
 
@@ -27,12 +27,15 @@ python3 -m http.server 8000
 Open http://localhost:8000. Commit the data and generated HTML together.
 Layout and shared styles live in `build.py` and `style.css`.
 
-Awards, activities, education, photograph, and Google Scholar remain empty until
-confirmed. The HD monogram is a placeholder, not a personal photograph. Interests
+The profile photo is a lightly retouched version of a user-provided graduation
+portrait. Only the final portrait is published; the original photo is not bundled.
+Activities, education, and Google Scholar remain empty until confirmed. Interests
 focus on GPU computing, sparse linear algebra, architecture, and efficient AI.
-Project descriptions use public titles of FlexSpGEMM and PQuant without adding
-private results or unconfirmed contribution claims. RPPS-TDC is listed only under
-Publications and is not used to infer research interests.
+Projects have been removed. RPPS-TDC is not used to infer research interests.
+
+News uses confirmed publication dates for PQuant and RPPS-TDC. FlexSpGEMM's
+acceptance date is unconfirmed, so its news item is labeled with the venue year
+(PPoPP 2027) rather than an invented announcement date.
 
 ## Publication policy
 

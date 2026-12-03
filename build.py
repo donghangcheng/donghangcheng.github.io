@@ -6,9 +6,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 DATA = json.loads((ROOT / 'site.json').read_text())
-SECTIONS = [('publications', 'Publications'), ('awards', 'Awards'),
+SECTIONS = [('publications', 'Publications'), ('news', 'News'),
             ('academic-activities', 'Academic Activities'),
-            ('selected-projects', 'Interests & Projects')]
+            ('research-interests', 'Research Interests')]
+LEGACY_ROUTES = {'publications': 'publications', 'awards': 'news',
+                 'academic-activities': 'academic-activities',
+                 'selected-projects': 'research-interests'}
 
 
 def e(value):
@@ -59,8 +62,12 @@ def body(path):
                             ''.join(publication(p) for p in DATA['publications'] if p['year'] == year) + '</section>')
     interests = '<ul class="interests-list">' + ''.join(
         f'<li><strong>{e(i["title"])}</strong><p>{e(i["description"])}</p></li>' for i in DATA['interests']) + '</ul>'
-    projects = ''.join(f'''<article class="project"><h4>{e(p['title'])}</h4>
-        <p>{e(p['description'])}</p><a href="#{e(p['publication'])}">Related publication</a></article>''' for p in DATA['projects'])
+    news = []
+    for item in DATA['news']:
+        date = (f'<time datetime="{e(item["date"])}">{e(item["label"])}</time>'
+                if item.get('date') else f'<span>{e(item["label"])}</span>')
+        news.append(f'<li><div class="news-date">{date}</div><p><span aria-hidden="true">📄</span> {e(item["text"])} <a href="#{e(item["publication"])}">Details</a></p></li>')
+    news_list = '<ul class="news-list">' + ''.join(news) + '</ul>'
     return f'''<h1>About Me</h1>
         <div class="introduction"><p>I am an incoming Ph.D. student at
         <a href="https://www.sjtu.edu.cn/">Shanghai Jiao Tong University</a> (SJTU),
@@ -71,12 +78,10 @@ def body(path):
           <p class="author-legend"><sup>=</sup> Equal contribution. <sup>*</sup> Corresponding author.</p>
           {''.join(publications)}
         </section>
-        <section aria-labelledby="awards">{section_heading('awards', 'Awards')}{empty_entries(DATA['awards'])}</section>
+        <section aria-labelledby="news">{section_heading('news', 'News')}{news_list}</section>
         <section aria-labelledby="academic-activities">{section_heading('academic-activities', 'Academic Activities')}{empty_entries(DATA['activities'])}</section>
-        <section aria-labelledby="selected-projects">
-          {section_heading('selected-projects', 'Interests & Projects')}
-          <h3>Research Interests</h3>{interests}
-          <h3>Projects</h3>{projects}
+        <section aria-labelledby="research-interests">
+          {section_heading('research-interests', 'Research Interests')}{interests}
         </section>'''
 
 
@@ -103,7 +108,7 @@ def render(path, title):
   </div></header>
   <div class="page-layout">
     <aside class="author-profile" aria-label="About Hangcheng Dong">
-      <div class="monogram" aria-hidden="true">HD</div>
+      <img class="author-photo" src="{e(DATA['photo'])}" alt="Hangcheng Dong" width="150" height="150">
       <div class="author-details"><h2 class="author-name"><a href="/">Hangcheng Dong</a></h2>
       <p class="author-position">Incoming Ph.D. Student</p>
       <p class="author-affiliation">Shanghai Jiao Tong University</p>
@@ -137,10 +142,11 @@ def redirect(slug, label):
 
 def main():
     (ROOT / 'index.html').write_text(render('/', 'Homepage'))
-    for slug, label in SECTIONS:
-        dest = ROOT / slug / 'index.html'
+    labels = dict(SECTIONS)
+    for route, slug in LEGACY_ROUTES.items():
+        dest = ROOT / route / 'index.html'
         dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_text(redirect(slug, label))
+        dest.write_text(redirect(slug, labels[slug]))
     (ROOT / '404.html').write_text(render('/404.html', 'Page not found'))
     (ROOT / '.nojekyll').touch()
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
