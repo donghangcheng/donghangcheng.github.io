@@ -4,13 +4,15 @@ A lightweight, responsive static homepage for https://donghangcheng.github.io.
 Inspired by the clean sidebar and typography of AcademicPages. No external
 JavaScript, fonts, analytics, or build dependencies are needed to view the site.
 
-## Pages
+## Homepage sections
 
 - Homepage: `/`
-- Publications: `/publications/`
-- Awards: `/awards/`
-- Academic Activities: `/academic-activities/`
-- Interests & Projects: `/selected-projects/`
+- Publications: `/#publications`
+- Awards: `/#awards`
+- Academic Activities: `/#academic-activities`
+- Interests & Projects: `/#selected-projects`
+
+The former subpage URLs redirect to the corresponding sections of the homepage.
 
 ## Update content
 
@@ -25,9 +27,12 @@ python3 -m http.server 8000
 Open http://localhost:8000. Commit the data and generated HTML together.
 Layout and shared styles live in `build.py` and `style.css`.
 
-Only confirmed profile details are populated. Awards, activities, education,
-research interests, projects, photograph, and Google Scholar remain empty until
-confirmed. The HD monogram is a placeholder, not a personal photograph.
+Awards, activities, education, photograph, and Google Scholar remain empty until
+confirmed. The HD monogram is a placeholder, not a personal photograph. Interests
+focus on GPU computing, sparse linear algebra, architecture, and efficient AI.
+Project descriptions use public titles of FlexSpGEMM and PQuant without adding
+private results or unconfirmed contribution claims. RPPS-TDC is listed only under
+Publications and is not used to infer research interests.
 
 ## Publication policy
 
@@ -41,9 +46,19 @@ Public metadata checked on 2026-12-03:
 - **FlexSpGEMM** — publicly announced as accepted to PPoPP 2027 on
   [Prof. Zhuoran Song's homepage](https://songzhuoran.github.io/).
   No publisher record or public manuscript was verified; no PDF is linked.
+  Hangcheng Dong confirmed equal contribution by Ruiyang Chen and Hangcheng Dong,
+  and corresponding authorship by Zhuoran Song, on 2026-12-03.
 - **PQuant** — online publication dated 2026-11-14 in the publisher-deposited
   [Crossref record](https://api.crossref.org/works/10.1145/3860528).
   [Publisher DOI](https://doi.org/10.1145/3860528). No manuscript is bundled.
+- **RPPS-TDC** — IEEE Transactions on Services Computing 17(6): 4239–4253 (2024).
+  [Publisher DOI](https://doi.org/10.1109/TSC.2024.3470320),
+  [Crossref record](https://api.crossref.org/works/10.1109/TSC.2024.3470320), and
+  [coauthor's public record](https://faculty.csu.edu.cn/liuanfeng/en/lwcg/4267/content/61062.htm).
+
+All three venues are marked CCF-A using the CCF recommended venue lists for
+[architecture and parallel computing](https://www.ccf.org.cn/Academic_Evaluation/ARCH_DCP_SS/)
+and [software engineering](https://www.ccf.org.cn/Academic_Evaluation/TCSE_SS_PDL/).
 
 The source URLs and verification dates are recorded per paper in `site.json`.
 

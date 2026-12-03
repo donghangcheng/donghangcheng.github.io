@@ -6,9 +6,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 DATA = json.loads((ROOT / 'site.json').read_text())
-PAGES = [('/', 'Homepage'), ('/publications/', 'Publications'),
-         ('/awards/', 'Awards'), ('/academic-activities/', 'Academic Activities'),
-         ('/selected-projects/', 'Interests & Projects')]
+SECTIONS = [('publications', 'Publications'), ('awards', 'Awards'),
+            ('academic-activities', 'Academic Activities'),
+            ('selected-projects', 'Interests & Projects')]
 
 
 def e(value):
@@ -17,17 +17,25 @@ def e(value):
 
 def publication(p):
     # Bibliographic metadata only. No manuscript, abstract, or private research assets.
-    authors = ', '.join(f'<strong class="self-author">{e(a)}</strong>'
-                        if a == DATA['name'] else e(a) for a in p['authors'])
+    def author(name):
+        text = f'<strong class="self-author">{e(name)}</strong>' if name == DATA['name'] else e(name)
+        if name in p.get('equal_contributors', []):
+            text += '<sup class="author-mark" title="Equal contribution" aria-label="equal contribution">=</sup>'
+        if name in p.get('corresponding_authors', []):
+            text += '<sup class="author-mark" title="Corresponding author" aria-label="corresponding author">*</sup>'
+        return '<span class="author">' + text + '</span>'
+    authors = ', '.join(author(a) for a in p['authors'])
     doi = (f'<a href="https://doi.org/{e(p["doi"])}">Publisher / DOI</a>'
            if p.get('doi') else '')
     source = f'<a href="{e(p["source"])}">{e(p["source_label"])}</a>'
     links = ' · '.join(x for x in [doi, source] if x)
-    return f'''<article class="publication">
-      <h3>{e(p['title'])}</h3>
+    details = f", {e(p['volume'])}({e(p['issue'])}): {e(p['pages']).replace('-', '–')}" if p.get('volume') else ''
+    ranking = f'<a class="venue-rank" href="{e(p["ccf_source"])}" title="CCF recommended venue classification">{e(p["ccf"])}</a>'
+    return f'''<article class="publication" id="{e(p['id'])}">
+      <h4>{e(p['title'])}</h4>
       <p class="authors">{authors}.</p>
-      <p class="venue"><em>{e(p['venue'])}</em>, {e(p['year'])}.</p>
-      <p class="pub-status">{e(p['status'])}</p>
+      <p class="venue"><em>{e(p['venue'])}</em>{details}, {e(p['year'])}.</p>
+      <p class="pub-status"><span>{e(p['status'])}</span>{ranking}</p>
       <p class="publication-links">{links}</p>
     </article>'''
 
@@ -38,33 +46,43 @@ def empty_entries(entries):
     return '<ul>' + ''.join(f'<li>{e(x)}</li>' for x in entries) + '</ul>'
 
 
+def section_heading(slug, label):
+    return f'<h2 id="{e(slug)}" class="section-title" tabindex="-1">{e(label)}</h2>'
+
+
 def body(path):
-    if path == '/':
-        return f'''<h1>About Me</h1>
+    if path != '/':
+        return '<h1>Page not found</h1><p>The page you are looking for could not be found.</p><p><a href="/">Return to the homepage</a></p>'
+    publications = []
+    for year in sorted({p['year'] for p in DATA['publications']}, reverse=True):
+        publications.append(f'<section aria-labelledby="year-{year}"><h3 id="year-{year}" class="publication-year">{year}</h3>' +
+                            ''.join(publication(p) for p in DATA['publications'] if p['year'] == year) + '</section>')
+    interests = '<ul class="interests-list">' + ''.join(
+        f'<li><strong>{e(i["title"])}</strong><p>{e(i["description"])}</p></li>' for i in DATA['interests']) + '</ul>'
+    projects = ''.join(f'''<article class="project"><h4>{e(p['title'])}</h4>
+        <p>{e(p['description'])}</p><a href="#{e(p['publication'])}">Related publication</a></article>''' for p in DATA['projects'])
+    return f'''<h1>About Me</h1>
         <div class="introduction"><p>I am an incoming Ph.D. student at
         <a href="https://www.sjtu.edu.cn/">Shanghai Jiao Tong University</a> (SJTU),
         advised by <a href="{e(DATA['advisor']['url'])}">{e(DATA['advisor']['name'])}</a>.</p>
         <p>You can reach me at <a href="mailto:{e(DATA['email'])}">{e(DATA['email'])}</a>.</p></div>
-        <section aria-labelledby="recent-publications"><div class="section-heading">
-        <h2 id="recent-publications">Publications</h2><a href="/publications/">View all publications</a></div>
-        {''.join(publication(p) for p in DATA['publications'])}</section>'''
-    if path == '/publications/':
-        sections = []
-        for year in sorted({p['year'] for p in DATA['publications']}, reverse=True):
-            sections.append(f'<section aria-labelledby="year-{year}"><h2 id="year-{year}">{year}</h2>' +
-                            ''.join(publication(p) for p in DATA['publications'] if p['year'] == year) + '</section>')
-        return '<h1>Publications</h1><p class="page-note">Published and publicly announced accepted papers.</p>' + ''.join(sections)
-    if path == '/awards/':
-        return '<h1>Awards</h1>' + empty_entries(DATA['awards'])
-    if path == '/academic-activities/':
-        return '<h1>Academic Activities</h1>' + empty_entries(DATA['activities'])
-    if path == '/selected-projects/':
-        return '<h1>Interests &amp; Projects</h1><section><h2>Research Interests</h2>' + empty_entries(DATA['interests']) + '</section><section><h2>Projects</h2>' + empty_entries(DATA['projects']) + '</section>'
-    return '<h1>Page not found</h1><p>The page you are looking for could not be found.</p><p><a href="/">Return to the homepage</a></p>'
+        <section aria-labelledby="publications">
+          {section_heading('publications', 'Publications')}
+          <p class="author-legend"><sup>=</sup> Equal contribution. <sup>*</sup> Corresponding author.</p>
+          {''.join(publications)}
+        </section>
+        <section aria-labelledby="awards">{section_heading('awards', 'Awards')}{empty_entries(DATA['awards'])}</section>
+        <section aria-labelledby="academic-activities">{section_heading('academic-activities', 'Academic Activities')}{empty_entries(DATA['activities'])}</section>
+        <section aria-labelledby="selected-projects">
+          {section_heading('selected-projects', 'Interests & Projects')}
+          <h3>Research Interests</h3>{interests}
+          <h3>Projects</h3>{projects}
+        </section>'''
 
 
 def render(path, title):
-    nav = ''.join(f'<li><a href="{url}"' + (' aria-current="page"' if url == path else '') + f'>{e(label)}</a></li>' for url, label in PAGES[1:])
+    prefix = '' if path == '/' else '/'
+    nav = ''.join(f'<li><a href="{prefix}#{slug}">{e(label)}</a></li>' for slug, label in SECTIONS)
     canonical = DATA['url'] + path
     return f'''<!doctype html>
 <html lang="en">
@@ -103,17 +121,32 @@ def render(path, title):
 '''
 
 
+def redirect(slug, label):
+    target = f'/#{slug}'
+    return f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(label)} | {e(DATA['name'])}</title>
+<link rel="canonical" href="{e(DATA['url'])}/">
+<meta http-equiv="refresh" content="0;url={target}">
+<link rel="stylesheet" href="/style.css"></head>
+<body><main class="redirect-page"><h1>{e(label)}</h1>
+<p><a href="{target}">Continue to {e(label)} on the homepage</a>.</p></main></body></html>
+'''
+
+
 def main():
-    for path, title in PAGES:
-        dest = ROOT / path.strip('/') / 'index.html'
+    (ROOT / 'index.html').write_text(render('/', 'Homepage'))
+    for slug, label in SECTIONS:
+        dest = ROOT / slug / 'index.html'
         dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_text(render(path, title))
+        dest.write_text(redirect(slug, label))
     (ROOT / '404.html').write_text(render('/404.html', 'Page not found'))
     (ROOT / '.nojekyll').touch()
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    sitemap += ''.join(f'  <url><loc>{e(DATA["url"] + path)}</loc></url>\n' for path, _ in PAGES)
+    sitemap += f'  <url><loc>{e(DATA["url"])}/</loc></url>\n'
     (ROOT / 'sitemap.xml').write_text(sitemap + '</urlset>\n')
-    print('Built 5 pages, a 404 page, and sitemap.xml.')
+    print('Built one homepage, four legacy redirects, a 404 page, and sitemap.xml.')
 
 
 if __name__ == '__main__':

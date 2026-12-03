@@ -15,8 +15,32 @@
   "education": [],
   "awards": [],
   "activities": [],
-  "interests": [],
-  "projects": [],
+  "interests": [
+    {
+      "title": "GPU Computing & High-Performance Computing",
+      "description": "Efficient parallel algorithms and execution strategies for modern GPUs."
+    },
+    {
+      "title": "Sparse Linear Algebra",
+      "description": "Sparse matrix computations, adaptive tiling, and workload-aware optimization."
+    },
+    {
+      "title": "Computer Architecture & Efficient AI Systems",
+      "description": "Hardware–software co-design, quantization, and acceleration of neural network workloads."
+    }
+  ],
+  "projects": [
+    {
+      "title": "FlexSpGEMM",
+      "description": "Adaptive tiling and hybrid execution for sparse general matrix–matrix multiplication on modern GPUs.",
+      "publication": "flexspgemm"
+    },
+    {
+      "title": "PQuant",
+      "description": "Point cloud neural network acceleration through a versatile quantization framework.",
+      "publication": "pquant"
+    }
+  ],
   "publications": [
     {
       "title": "FlexSpGEMM: Adaptive Tiling and Hybrid Execution for SpGEMM on Modern GPUs",
@@ -38,7 +62,18 @@
       "source_label": "Public acceptance announcement",
       "doi": null,
       "pdf": null,
-      "verified": "2026-12-03"
+      "verified": "2026-12-03",
+      "id": "flexspgemm",
+      "ccf": "CCF-A",
+      "ccf_source": "https://www.ccf.org.cn/Academic_Evaluation/ARCH_DCP_SS/",
+      "equal_contributors": [
+        "Ruiyang Chen",
+        "Hangcheng Dong"
+      ],
+      "corresponding_authors": [
+        "Zhuoran Song"
+      ],
+      "author_roles_source": "Confirmed by Hangcheng Dong on 2026-12-03"
     },
     {
       "title": "PQuant: Point Cloud Neural Network Acceleration via a Versatile Quantization Framework",
@@ -61,7 +96,35 @@
       "source": "https://api.crossref.org/works/10.1145/3860528",
       "source_label": "Crossref publication record",
       "pdf": null,
-      "verified": "2026-12-03"
+      "verified": "2026-12-03",
+      "id": "pquant",
+      "ccf": "CCF-A",
+      "ccf_source": "https://www.ccf.org.cn/Academic_Evaluation/ARCH_DCP_SS/"
+    },
+    {
+      "id": "rpps-tdc",
+      "title": "RPPS-TDC: Reputation and Privacy-Preserving Services Based Truth Data Collection for Blockchain-Enabled Crowdsensing",
+      "authors": [
+        "Yifeng Zhu",
+        "Anfeng Liu",
+        "Neal N. Xiong",
+        "Hangcheng Dong",
+        "Shaobo Zhang"
+      ],
+      "venue": "IEEE Transactions on Services Computing (TSC)",
+      "year": 2024,
+      "volume": "17",
+      "issue": "6",
+      "pages": "4239-4253",
+      "status": "Published",
+      "doi": "10.1109/TSC.2024.3470320",
+      "source": "https://faculty.csu.edu.cn/liuanfeng/en/lwcg/4267/content/61062.htm",
+      "source_label": "Publication record",
+      "metadata_source": "https://api.crossref.org/works/10.1109/TSC.2024.3470320",
+      "pdf": null,
+      "verified": "2026-12-03",
+      "ccf": "CCF-A",
+      "ccf_source": "https://www.ccf.org.cn/Academic_Evaluation/TCSE_SS_PDL/"
     }
   ]
 }

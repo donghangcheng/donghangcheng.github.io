@@ -17,6 +17,7 @@ class Page(HTMLParser):
         self.h1 = 0
         self.viewport = False
         self.canonical = None
+        self.redirect = None
 
     def handle_starttag(self, tag, pairs):
         attrs = dict(pairs)
@@ -26,6 +27,8 @@ class Page(HTMLParser):
             self.h1 += 1
         if tag == 'meta' and attrs.get('name') == 'viewport':
             self.viewport = True
+        if tag == 'meta' and attrs.get('http-equiv') == 'refresh':
+            self.redirect = attrs.get('content')
         if tag == 'link' and attrs.get('rel') == 'canonical':
             self.canonical = attrs.get('href')
         if tag == 'a' and attrs.get('aria-current') == 'page':
@@ -49,10 +52,13 @@ def check():
         if len(page.ids) != len(set(page.ids)):
             ERRORS.append(f'{path}: duplicate element IDs')
         route = '/' + str(path.relative_to(ROOT)).removesuffix('index.html')
-        if page.canonical != data['url'] + route:
+        expected_canonical = data['url'] + (route if route == '/404.html' else '/')
+        if page.canonical != expected_canonical:
             ERRORS.append(f'{path}: incorrect canonical URL')
-        if path.name != '404.html' and page.current != [route]:
+        if route == '/' and page.current != ['/']:
             ERRORS.append(f'{path}: incorrect active navigation')
+        if route not in ('/', '/404.html') and page.redirect != '0;url=/#' + route.strip('/'):
+            ERRORS.append(f'{path}: incorrect legacy redirect')
         if 'Teaching' in path.read_text():
             ERRORS.append(f'{path}: unwanted Teaching content')
 
@@ -78,11 +84,21 @@ def check():
             ERRORS.append('Publication needs a public source and must not link a draft')
         if p['status'] not in ('Accepted', 'Published online', 'Published'):
             ERRORS.append('Unrecognized publication status')
+    home = (ROOT / 'index.html').read_text()
+    for section in ['publications', 'awards', 'academic-activities', 'selected-projects']:
+        if f'id="{section}"' not in home:
+            ERRORS.append('Missing homepage section: ' + section)
+    if 'Published and publicly announced accepted' in home:
+        ERRORS.append('Removed publication subtitle is present')
+    if home.count('class="venue-rank"') != len(data['publications']):
+        ERRORS.append('Missing venue ranking')
+    if len(data['publications']) != 3:
+        ERRORS.append('Expected three confirmed publications')
     private_assets = [p for p in ROOT.rglob('*') if p.is_file() and p.suffix.lower() in ('.pdf', '.docx', '.tex', '.pptx') and '.git' not in p.parts]
     if private_assets:
         ERRORS.append('Unexpected manuscript or document assets')
     if len(pages) != 6:
-        ERRORS.append(f'Expected 5 pages plus 404, found {len(pages)}')
+        ERRORS.append(f'Expected homepage, four redirects and 404, found {len(pages)}')
     if ERRORS:
         print('\n'.join(ERRORS))
         sys.exit(1)
