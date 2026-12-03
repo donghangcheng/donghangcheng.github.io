@@ -124,13 +124,13 @@
   ],
   "news": [
     {
-      "label": "2026.11.14",
+      "label": "Nov 14, 2026",
       "date": "2026-11-14",
       "publication": "pquant",
       "text": "🎉 ACM TACO (CCF-A): Our paper “PQuant: Point Cloud Neural Network Acceleration via a Versatile Quantization Framework” has been published in ACM Transactions on Architecture and Code Optimization, presenting a versatile quantization framework for efficient point cloud neural network acceleration!"
     },
     {
-      "label": "2026.10.28",
+      "label": "Oct 28, 2026",
       "date": "2026-10-28",
       "publication": "flexspgemm",
       "text": "🎉 PPoPP 2027 (CCF-A): Excited to share that our paper “FlexSpGEMM: Adaptive Tiling and Hybrid Execution for SpGEMM on Modern GPUs” has been accepted to the ACM SIGPLAN Symposium on Principles and Practice of Parallel Programming! Many thanks to our advisor and all co-authors for their collaboration and support!"
