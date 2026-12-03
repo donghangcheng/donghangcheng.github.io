@@ -86,7 +86,11 @@
       "verified": "2026-12-03",
       "id": "pquant",
       "ccf": "CCF-A",
-      "ccf_source": "https://www.ccf.org.cn/Academic_Evaluation/ARCH_DCP_SS/"
+      "ccf_source": "https://www.ccf.org.cn/Academic_Evaluation/ARCH_DCP_SS/",
+      "corresponding_authors": [
+        "Zhuoran Song"
+      ],
+      "author_roles_source": "Confirmed by Hangcheng Dong on 2026-12-03"
     },
     {
       "id": "rpps-tdc",
@@ -111,7 +115,11 @@
       "pdf": null,
       "verified": "2026-12-03",
       "ccf": "CCF-A",
-      "ccf_source": "https://www.ccf.org.cn/Academic_Evaluation/TCSE_SS_PDL/"
+      "ccf_source": "https://www.ccf.org.cn/Academic_Evaluation/TCSE_SS_PDL/",
+      "corresponding_authors": [
+        "Anfeng Liu"
+      ],
+      "author_roles_source": "Confirmed by Hangcheng Dong on 2026-12-03"
     }
   ],
   "news": [
