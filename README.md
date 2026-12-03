@@ -35,7 +35,7 @@ Projects have been removed. RPPS-TDC is not used to infer research interests.
 
 News appears before Publications and lists only PQuant and FlexSpGEMM, newest
 first. PQuant uses its verified online publication date, 2026-11-14. Hangcheng Dong
-confirmed FlexSpGEMM's acceptance date as 2026-10-28. Each news sentence begins
+confirmed FlexSpGEMM's acceptance date as 2026-10-28. Each news item begins
 with 🎉; there are no Details links. RPPS-TDC remains in Publications only.
 
 ## Publication policy
